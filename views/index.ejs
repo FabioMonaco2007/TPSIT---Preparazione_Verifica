@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+
+<h1>Le mie Ricette</h1>
+<ul>
+    <% lista.forEach(r => { %>
+        <li>
+            <a href="/ricetta/<%= r.id %>"> <%= r.nome %> </a>
+        </li>
+    <% }) %>
+</ul>
+
+<%- include('partials/footer') %>

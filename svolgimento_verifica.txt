@@ -1,0 +1,62 @@
+Definizioni: API, REST e CRUD.
+API: È l’interfaccia che permette a due software di comunicare. In pratica, è un insieme di regole che definisce come un client può richiedere dati a un server e in che formato riceverli.
+REST: È un modello di architettura che usa il protocollo HTTP per gestire i dati. In un sistema REST, ogni elemento (come una ricetta) è visto come una "risorsa" raggiungibile tramite un indirizzo URL specifico.
+CRUD: È l’acronimo che indica le operazioni base sui dati: Create (creare), Read (leggere), Update (aggiornare) e Delete (eliminare). Ognuna corrisponde a un metodo HTTP (POST, GET, PUT, DELETE).
+
+
+Analisi del Servizio API: "Ricettario Online"
+1. Oggetto del servizio
+L'oggetto gestito dal sistema è la Ricetta. Ogni risorsa "Ricetta" è definita da tre campi principali:
+    -id: Un identificativo numerico univoco.
+    -nome: Il nome del piatto (es. Carbonara).
+    -ingredienti: Una stringa che elenca i componenti necessari.
+
+2. Mappatura delle operazioni CRUD
+Il progetto implementa le funzioni fondamentali di gestione dei dati attraverso i metodi HTTP:
+READ (Lettura totale): Tramite la rotta principale GET /, il server recupera l'intero array delle ricette e lo invia alla vista index.ejs.
+READ (Lettura singola): Tramite la rotta dinamica GET /ricetta/:id, il sistema individua una specifica risorsa usando il parametro dinamico dell'ID. Se l'ID corrisponde a una ricetta esistente, vengono mostrati i suoi dettagli nella vista ricetta.ejs.
+CREATE (Creazione): Tramite la rotta POST /salva, il server riceve i dati inviati dal form (nome e ingredienti), genera un nuovo oggetto, gli assegna un ID e lo aggiunge alla lista esistente.
+
+3. Architettura REST
+Il servizio segue i vincoli dell'architettura REST perché:
+    -Identificazione delle risorse: Ogni ricetta è associata a un URL univoco (es. /ricetta/1).
+    -Interfaccia uniforme: Vengono utilizzati i metodi standard del protocollo HTTP (GET per la lettura e POST per la scrittura).
+    -Separazione Client-Server: Il server (Node/Express) gestisce i dati e la logica, mentre il client (il browser tramite EJS) si occupa solo della visualizzazione.
+
+4. Struttura del Progetto
+Per garantire la manutenibilità, è stata utilizzata una struttura modulare con Header e Footer separati (partials). Questi vengono inclusi dinamicamente in ogni pagina, evitando la duplicazione del codice HTML comune.
+
+
+Passaggi da seguire per svolgere la verifica:
+1. Crea la cartella del progetto: Crea una cartella sul Desktop (es. Verifica_TuoNome).
+2. Apri la cartella in VSCode: Trascina la cartella dentro Visual Studio Code.
+3. Apri il Terminale: Vai su Terminale -> Nuovo Terminale.
+4. Inizializza NPM: Scrivi npm init -y e premi Invio.
+5. Installa le librerie: Scrivi npm install express ejs e premi Invio. (Aspetta che finisca di scaricare tutto).
+6. Crea la struttura file: *Crea app.js nella cartella principale.
+    -Crea la cartella views.
+    -Dentro views, crea la sottocartella partials.
+7. Crea i file EJS:
+    -Dentro views/partials/: crea header.ejs e footer.ejs.
+    -Dentro views/: crea index.ejs, dettaglio.ejs e aggiungi.ejs.
+8. Incolla il codice: Copia i codici che ti ho dato nei rispettivi file.
+9. Avvia il server: Nel terminale scrivi node app.js.
+10. Testa il sito: Apri il browser e vai all'indirizzo localhost:3000.
+
+
+Schema Universale per l'Analisi (Da adattare)
+1. Definizione della Risorsa:
+Il codice analizzato gestisce la risorsa [NOME OGGETTO, es: Film / Studente / Prodotto]. Ogni elemento della risorsa è strutturato come un oggetto JavaScript che contiene proprietà specifiche, tra cui spicca l'id (necessario per l'identificazione univoca) e altri attributi come [PROPRIETÀ 1, es: titolo] e [PROPRIETÀ 2, es: genere].
+
+2. Mappatura delle Rotte e Operazioni CRUD:
+Il servizio espone diversi endpoint che permettono di interagire con i dati seguendo la logica CRUD:
+    -Lettura Totale (READ): La rotta GET verso il percorso [PATH, es: /film] recupera l'intero set di dati. Questi dati vengono passati alla vista EJS per essere visualizzati in una lista.
+    -Lettura Singola (READ): Il percorso GET [PATH, es: /film/:id] utilizza un parametro dinamico (:id). Il server usa questo parametro per filtrare l'array e restituire i dettagli di un singolo elemento specifico.
+    -Creazione (CREATE): La rotta POST verso [PATH, es: /aggiungi] riceve le informazioni inviate da un form tramite il "body" della richiesta. Il server crea quindi un nuovo oggetto e lo aggiunge alla collezione esistente.
+    -Aggiornamento (UPDATE): Il percorso [PUT o POST] verso [PATH, es: /modifica/:id] permette di individuare una risorsa esistente tramite il suo ID e sovrascrivere i suoi dati con le nuove informazioni ricevute. Questo garantisce che i dati siano sempre attuali.
+    -Eliminazione (DELETE): La rotta [DELETE o GET] verso il percorso [PATH, es: /elimina/:id] utilizza il parametro dinamico per individuare un oggetto specifico e rimuoverlo definitivamente dalla collezione. Questa operazione riduce il set di dati eliminando ciò che non è più necessario.
+
+3. Architettura e Tecnologie
+Stile REST: Il sistema è ordinato perché usa i metodi HTTP standard (come GET e POST) e indirizzi web (URL) chiari che fanno capire subito su quale risorsa si sta lavorando.
+Motore EJS: Usiamo EJS per tenere separata la logica del server dal design della pagina. Grazie ai "partials" (Header e Footer), il codice è più pulito perché non dobbiamo riscrivere le stesse parti in ogni pagina.
+Gestione Dati: I dati non sono su un database esterno ma sono salvati in un array di oggetti nel codice. Questo permette di simulare un database vero in modo semplice e veloce.

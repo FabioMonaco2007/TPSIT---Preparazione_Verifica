@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+
+<h1>Nuova Ricetta</h1>
+<form action="/salva" method="POST">
+    <input type="text" name="nome" placeholder="Nome ricetta">
+    <br><br>
+    <input type="text" name="ingredienti" placeholder="Ingredienti">
+    <br><br>
+    <button type="submit">Salva</button>
+</form>
+
+<%- include('partials/footer') %>
